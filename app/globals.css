@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #efe9dc;
+  --ink: #1b1a17;
+  --orange: #e07a3c;
+  --amber: #f2b45b;
+  --sky: #8fb7da;
+  --sky-light: #cfe2f1;
+  --shadow-brown: #6b4a3a;
+}
+
+@theme inline {
+  --font-display: var(--font-sans-display);
+  --font-body: var(--font-sans-body);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
+  overscroll-behavior: none;
+  overflow-x: hidden;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.label {
+  font-family: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Hero copy: left third on desktop, below the avatar on portrait. */
+.hero-text {
+  left: clamp(24px, 6vw, 112px);
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: min(46vw, 640px);
+}
+.hero-text h1 {
+  font-size: clamp(44px, 9.5vw, 176px);
+  white-space: nowrap;
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero-text {
+    top: auto;
+    bottom: 13vh;
+    max-width: calc(100vw - 48px);
+  }
+  .hero-text h1 {
+    font-size: clamp(52px, 15vw, 96px);
+  }
+}
+
+/* Experience panel: right side (avatar on the left third), below on portrait. */
+.experience-panel {
+  right: clamp(24px, 6vw, 112px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(40vw, 520px);
+  max-height: 86vh;
+}
+@media (max-aspect-ratio: 1/1) {
+  .experience-panel {
+    left: 24px;
+    right: 24px;
+    top: auto;
+    bottom: 6vh;
+    transform: none;
+    width: auto;
+    max-height: 52vh;
+    overflow: hidden;
+    padding: 16px;
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    border-radius: 12px;
+  }
+}
+
+.caret {
+  animation: caret-blink 1s steps(1) infinite;
+  margin-left: 2px;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.scroll-pulse {
+  animation: scroll-pulse 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes scroll-pulse {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-pulse,
+  .caret {
+    animation: none;
+  }
+}
+
+/* 3D mode: text over the photographic scene is white with a soft shadow so it stays readable on
+   bright pavement and dark trees alike. The overlays read --ink, so it is redefined here. */
+html[data-mode="3d"] .scene-overlay {
+  --ink: #ffffff;
+  color: #ffffff;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.55),
+    0 2px 18px rgba(0, 0, 0, 0.45);
+}
+html[data-mode="3d"] .scene-overlay .rounded-full {
+  background: rgba(20, 20, 22, 0.28);
+  backdrop-filter: blur(6px);
+}
