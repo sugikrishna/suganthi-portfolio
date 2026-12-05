@@ -8,6 +8,7 @@ import { paintCard, paintLeafAtlas } from "@/lib/placeholders/misc";
 import { paintOfficeLayer } from "@/lib/placeholders/office";
 import { paintStreetLayer } from "@/lib/placeholders/street";
 import { useStore } from "@/lib/store";
+import { withBase } from "@/lib/basePath";
 
 /**
  * Asset manifest. Every asset has a documented path in /public; if the file exists it is used,
@@ -32,10 +33,10 @@ const IMAGE_EXTS = ["webp", "avif", "png", "jpg"];
 
 let indexPromise: Promise<Set<string>> | null = null;
 
-/** Which real files exist in /public (listed by /api/assets, so missing files never 404). */
+/** Which real files exist in /public (public/asset-index.json, written by scripts/asset-index.mjs). */
 export function fetchAssetIndex(): Promise<Set<string>> {
   if (!indexPromise) {
-    indexPromise = fetch("/api/assets", { cache: "no-store" })
+    indexPromise = fetch(withBase("/asset-index.json"), { cache: "no-store" })
       .then((r) => (r.ok ? (r.json() as Promise<{ files: string[] }>) : { files: [] }))
       .then((j) => new Set(j.files))
       .catch(() => new Set<string>());

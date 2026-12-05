@@ -4,6 +4,7 @@ import { useProgress } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
+import "@/lib/basePath";
 import { CloudBank } from "@/components/canvas/Clouds";
 import SceneDirector from "@/components/canvas/SceneDirector";
 import Atmosphere from "@/components/three/Atmosphere";

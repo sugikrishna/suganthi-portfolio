@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/basePath";
 import * as THREE from "three";
 import { cine } from "@/lib/config/cinematics";
 import { CLIP_NAMES, type ClipMeta, type ClipMetaMap, type ClipName } from "@/lib/director";
@@ -69,7 +70,7 @@ function contactsOf(c: AvatarManifestClip): number[] {
 async function loadImage(url: string): Promise<HTMLImageElement> {
   const img = new Image();
   img.decoding = "async";
-  img.src = url;
+  img.src = withBase(url);
   await img.decode();
   return img;
 }
@@ -203,7 +204,7 @@ async function loadPlaceholder(onProgress: (p: number) => void): Promise<AvatarL
 export async function loadAvatarLibrary(index: Set<string>, isMobile: boolean, onProgress: (p: number) => void): Promise<AvatarLibrary> {
   if (index.has("/avatar/manifest.json")) {
     try {
-      const manifest = (await fetch("/avatar/manifest.json", { cache: "no-store" }).then((r) => r.json())) as AvatarManifest;
+      const manifest = (await fetch(withBase("/avatar/manifest.json"), { cache: "no-store" }).then((r) => r.json())) as AvatarManifest;
       const hasMobile = index.has("/avatar/mobile/") || [...index].some((f) => f.startsWith("/avatar/mobile/"));
       return await loadReal(manifest, isMobile && hasMobile, onProgress);
     } catch (err) {
